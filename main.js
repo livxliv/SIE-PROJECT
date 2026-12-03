@@ -688,7 +688,7 @@ function updatePlayHud() {
   $('pm-lives').textContent = 'LIVES: ' + '■'.repeat(pm.lives) + '·'.repeat(3 - pm.lives);
   $('pm-try').textContent = 'WRONG TESTS: ' + pm.fails;
 }
-const locked = () => pm.done || pm.lives === 0;
+const locked = () => pm.done;      // never locked by lives: the player can always change SSP or shape
 
 function startMission(i) {
   Object.assign(pm, { idx: i, lives: 3, fails: 0, hint: false, ssp: null, path: null, done: false, lastTest: null });
@@ -751,6 +751,7 @@ function testNow() {
   if (locked() || !(pm.ssp && pm.path)) return;
   const id = `${pm.ssp}|${pm.path}`;
   if (pm.lastTest === id) return;                      // same world twice: no second test
+  if (pm.lives === 0) { pm.lives = 3; updatePlayHud(); }     // lives refill with the next test (points stay low)
   pm.lastTest = id;
   state.ssp = pm.ssp; state.pathway = pm.path;
   showMissionMap();
@@ -774,8 +775,8 @@ function onMiss(ms, w) {
   if (ms.free) msg += ' No lives lost here: this one is just to learn. Try again!';
   else if (pm.lives > 0) msg += ` ${pm.lives} ${pm.lives === 1 ? 'LIFE' : 'LIVES'} LEFT. Change your SSP or your shape to test again.`;
   else {
-    msg += ' NO LIVES LEFT.';
-    $('pm-retry').hidden = false; $('pm-skip').hidden = false;
+    msg += ' NO LIVES LEFT, but you can keep trying: change your SSP or your shape and the lives refill. Points stay low, or you can skip.';
+    $('pm-skip').hidden = false;
   }
   $('pm-verdict').textContent = msg;
   updatePlayHud(); showPoints();
