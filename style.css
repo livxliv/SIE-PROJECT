@@ -325,3 +325,6 @@ body.view3d .legend-bar { background: linear-gradient(to right, #5e70a6, #9ec6c9
 .tick.model.on { background: var(--c-peach); border-color: var(--c-peach); }
 @media (prefers-reduced-motion: reduce) { .time-box.nudge * , .year-big.bump { animation: none !important; } }
 @media (max-width: 700px) { .tick { font-size: 7px; padding: 6px 1px; } .tick.on { font-size: 8px; } }
+
+/* Pixel view switched off: the real-data map is the only picture */
+canvas#canvas1, canvas#canvas2, canvas#canvas3 { display: none !important; }

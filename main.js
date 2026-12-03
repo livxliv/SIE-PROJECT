@@ -985,7 +985,7 @@ const BASEMAPS = { dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/
 const Bars = { map: null, overlay: null, mode: 'map', hideLow: false, exag: 100, opacity: 0.85, base: 'dark',
                level: 1, lastYear: 1980, fitted: null };
 const EXAG = [50, 100, 200];
-const NEXT_MODE = { pixel: 'map', map: '3d', '3d': 'pixel' };
+const NEXT_MODE = { pixel: 'map', map: '3d', '3d': 'map' };      // the pixel view is switched off: real data only
 const MODE_LABEL = { pixel: 'PIXEL VIEW', map: 'MAP VIEW', '3d': '3D VIEW' };
 
 function colorRamp(t) {        // 0..1 -> palette colours (blue -> teal -> peach -> coral -> wine)
@@ -1050,7 +1050,7 @@ async function renderBarsNow(level, year) {
   const [b] = await Promise.all([loadBars(state.cityKey), libsReady]);
   if (seq !== rbSeq) return;
   const note = $(level === 3 ? 'pm-source' : `l${level}-source`);
-  const fail = msg => { note.textContent = msg; Bars.mode = 'pixel'; syncViewUi(); };
+  const fail = msg => { note.textContent = msg; };
   if (!b) return fail('MAP DATA MISSING (RUN prepare_bars.py)');
   if (!window.maplibregl || !window.deck) return fail('MAP LIBRARIES NOT LOADED (OFFLINE?)');
   mountMap(level);                 // show + move the container first, so the map gets its real size
